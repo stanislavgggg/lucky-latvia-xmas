@@ -1,0 +1,9 @@
+{
+  "name": "lucky-latvia-xmas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lucky Latvia Christmas pre-landing: Santa chat + gift boxes -> Telegram group",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
