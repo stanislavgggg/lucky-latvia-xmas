@@ -285,7 +285,6 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
         <ul class="perks" id="perks"></ul>
         <a class="btn gold pulse tgCta" id="mainCta" data-pos="main" target="_blank" rel="noopener noreferrer"></a>
         <p class="fine" id="tFine"></p>
-        <p class="fine" id="tOffFine"></p>
       </div>
     </div>
     <footer class="foot"><span class="age">18+</span><br><span class="tFoot"></span></footer>
@@ -350,7 +349,6 @@ const CONFIG = {
       { u: 'Līdz', big: '500 €', pl: '+ 100 bezmaksas griezienu' }
     ],
     codeHint: 'Kodu atradīsi grupā.',
-    offFine: 'Piedāvājumi ir no 18 gadiem. Noteikumus skaties grupā pie katra piedāvājuma.',
     inH: 'Kas vēl gaida grupā?',
     feats: [
       ['🎡', 'Laimes rats – katru dienu viens bezmaksas grieziens un iespēja laimēt balvu'],
@@ -359,7 +357,7 @@ const CONFIG = {
     ],
     cta: 'Atver grupu un saņem kodu',
     ctaSticky: 'Saņem kodu grupā',
-    fine: 'Atvērsies Telegram · Kodu meklē grupā · Tikai 18+ · Spēlē atbildīgi'
+    fine: 'Atvērsies Telegram · Kodu meklē grupā'
   }
 };
 
@@ -390,7 +388,7 @@ document.querySelectorAll('.tFoot').forEach(e => e.textContent = T.foot);
 $('stageName').textContent = CH.name; $('stageSub').textContent = T.charSub;
 $('tGiftH').innerHTML = T.giftH; $('tGiftP').textContent = T.giftP;
 $('tMembers').textContent = T.members; $('tOffH').textContent = T.offH; $('tOffTag').textContent = T.offTag; $('tInH').textContent = T.inH;
-$('tLbl').textContent = T.lbl; $('tRevH').innerHTML = T.revH; $('tLead').textContent = T.lead; $('tFine').textContent = T.fine; $('tOffFine').textContent = T.offFine; $('tCodeHint').textContent = T.codeHint;
+$('tLbl').textContent = T.lbl; $('tRevH').innerHTML = T.revH; $('tLead').textContent = T.lead; $('tFine').textContent = T.fine; $('tCodeHint').textContent = T.codeHint;
 const TG_SVG = '<svg class="tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13 1.7 11.5c-1-.3-1-1 .2-1.5L20.3 2.9c.9-.3 1.6.2 1.6 1.4z"/></svg>';
 document.querySelectorAll('.tgCta').forEach(a => {
   a.href = CONFIG.TELEGRAM_URL;
