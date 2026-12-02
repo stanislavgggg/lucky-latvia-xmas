@@ -3,6 +3,21 @@ from playwright.sync_api import sync_playwright
 BASE = "http://localhost:4180/"
 OUT = "/workspace/xmas-lv-landing/docs/shots/"
 errs = []
+
+def vis_tg(pg):
+    return pg.evaluate("""() => {
+      const stickyOn = document.body.classList.contains('has-sticky');
+      return {
+        hasSticky: stickyOn,
+        stickyCls: (document.getElementById('sticky')||{}).className || '',
+        visible: [...document.querySelectorAll('a[href*="t.me"]')].filter(a => {
+          const st=getComputedStyle(a), r=a.getBoundingClientRect();
+          const wrap=a.closest('.sticky');
+          if (wrap && (!stickyOn || wrap.classList.contains('hide'))) return false;
+          return st.display!=='none' && st.visibility!=='hidden' && parseFloat(st.opacity)!==0 && r.width>0 && r.height>0 && r.bottom>0 && r.top<innerHeight;
+        }).map(a=>a.id||a.href)
+      };
+    }""")
 def run(p, vp=(390, 844), name="m", shots=True, reduced="no-preference", age="yes", i="casino", w="bonus"):
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     ctx = b.new_context(viewport={"width": vp[0], "height": vp[1]}, device_scale_factor=2, locale="lv-LV", reduced_motion=reduced, has_touch=False)
@@ -26,19 +41,19 @@ def run(p, vp=(390, 844), name="m", shots=True, reduced="no-preference", age="ye
         S("01-intro")
     ov("intro")
     pg.click("#startBtn", force=True)
-    pg.wait_for_selector('.chip[data-v="yes"]', timeout=20000); pg.wait_for_timeout(500); S("02-chat-age"); ov("age")
+    pg.wait_for_selector('.chip[data-v="yes"]', timeout=20000); pg.wait_for_timeout(500); S("02-chat-age"); ov("age"); print(name, "TG-age", vis_tg(pg))
     pg.click(f'.chip[data-v="{age}"]', force=True)
     if age == "no":
         pg.wait_for_function("document.body.dataset.end==='underage'", timeout=10000); pg.wait_for_timeout(600); S("02b-underage")
         print(name, "sticky:", pg.evaluate("document.body.classList.contains('has-sticky')")); b.close(); return
     pg.wait_for_selector(f'.chip[data-v="{i}"]', timeout=20000); pg.wait_for_timeout(500); S("03-chat-q1"); ov("q1")
     pg.click(f'.chip[data-v="{i}"]', force=True)
-    pg.wait_for_selector(f'.chip[data-v="{w}"]', timeout=20000); pg.wait_for_timeout(700); S("04-chat-q2-sticky"); ov("q2")
+    pg.wait_for_selector(f'.chip[data-v="{w}"]', timeout=20000); pg.wait_for_timeout(700); S("04-chat-q2"); ov("q2"); print(name, "TG-q2", vis_tg(pg))
     pg.click(f'.chip[data-v="{w}"]', force=True)
-    pg.wait_for_selector(".gift", state="visible", timeout=20000); pg.wait_for_timeout(900); S("05-gift-choice"); ov("gift")
+    pg.wait_for_selector(".gift", state="visible", timeout=20000); pg.wait_for_timeout(900); S("05-gift-choice"); ov("gift"); print(name, "TG-gift", vis_tg(pg))
     pg.click('.gift[data-i="1"]', force=True); pg.wait_for_timeout(500); S("06-gift-shake")
     pg.wait_for_timeout(950); S("07-gift-burst")
-    pg.wait_for_selector("#reveal.on", timeout=10000); pg.wait_for_timeout(1700); S("08-gift-opened-cta"); ov("reveal")
+    pg.wait_for_selector("#reveal.on", timeout=10000); pg.wait_for_timeout(1700); S("08-gift-opened-cta"); ov("reveal"); print(name, "TG-reveal", vis_tg(pg))
     if shots:
         pg.evaluate("window.scrollTo(0,520)"); pg.wait_for_timeout(500); S("08b-reveal-scrolled")
         pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(300)

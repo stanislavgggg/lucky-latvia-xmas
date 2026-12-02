@@ -82,11 +82,12 @@ h1 em,h2 em{background:linear-gradient(180deg,#fff2c4 0%,var(--gold) 45%,var(--g
 
 /* ---------- buttons ---------- */
 .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;padding:16px 22px;border-radius:20px;overflow:hidden;
-  font-family:var(--ff-h);font-weight:900;font-size:clamp(18px,5.2vw,21px);text-decoration:none;
+  font-family:var(--ff-b);font-weight:800;font-size:clamp(17px,4.8vw,20px);letter-spacing:-.01em;text-decoration:none;
   background:linear-gradient(180deg,#ffe9a8 0%,var(--gold) 45%,var(--gold2) 100%);color:#4a2300;text-shadow:0 1px 0 rgba(255,255,255,.45);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -4px 0 rgba(150,80,0,.3),0 10px 28px rgba(255,181,46,.45),0 0 0 2px rgba(255,255,255,.35);
   transition:transform .15s}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.8),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.btn>*{position:relative;z-index:1}
+.btn::after{content:"";position:absolute;inset:0;left:-60%;width:40%;height:100%;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
 .btn:active{transform:scale(.97)}
 .btn.pulse{animation:pulse 1.5s ease-in-out infinite}
@@ -203,13 +204,15 @@ h2{font-family:var(--ff-h);font-weight:900;font-size:clamp(28px,8.4vw,36px);line
 .perks li:nth-child(1){animation-delay:1s}.perks li:nth-child(2){animation-delay:1.15s}.perks li:nth-child(3){animation-delay:1.3s}.perks li:nth-child(4){animation-delay:1.45s}.perks li:nth-child(5){animation-delay:1.6s}
 @keyframes perk{to{opacity:1;transform:none}}
 .perks .pi{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:rgba(191,230,255,.16)}
+.code .lk{display:inline-block;margin-right:4px;font-size:14px;vertical-align:1px}
+.code-hint{margin:8px 2px 0;text-align:left;font-size:13.5px;line-height:1.4;font-weight:700;color:var(--gold)}
 .card .btn{margin-top:20px}
 .fine{margin-top:12px;font-size:12.5px;color:rgba(244,248,255,.62);font-weight:600;line-height:1.4}
 
 /* ---------- sticky ---------- */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;justify-content:center;padding:10px 14px calc(10px + var(--safe-b));
   background:linear-gradient(180deg,transparent,rgba(5,10,40,.92) 38%);transform:translateY(120%);transition:transform .45s cubic-bezier(.2,1.2,.4,1);pointer-events:none}
-.sticky .btn{max-width:432px;min-height:56px;font-size:clamp(16.5px,4.8vw,19px);padding:12px 18px}
+.sticky .btn{max-width:432px;min-height:56px;font-size:clamp(15.5px,4.2vw,17.5px);padding:12px 22px;white-space:nowrap}
 body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
 .sticky.hide{transform:translateY(120%)}
 
@@ -277,6 +280,7 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
         <span class="members"><i></i><span id="tMembers"></span></span>
         <h3 class="sec"><span id="tOffH"></span><small id="tOffTag"></small></h3>
         <div class="offers" id="offers"></div>
+        <p class="code-hint" id="tCodeHint"></p>
         <h3 class="sec" id="tInH"></h3>
         <ul class="perks" id="perks"></ul>
         <a class="btn gold pulse tgCta" id="mainCta" data-pos="main" target="_blank" rel="noopener noreferrer"></a>
@@ -331,20 +335,21 @@ const CONFIG = {
     tap: 'Pieskaries atbildei',
     giftH: 'Izvēlies savu <em>dāvanu kastīti</em>',
     giftP: 'Pieskaries vienai no trim – dāvana jau gaida.',
-    lbl: 'Tava slepenā dāvana',
+    lbl: 'Tu laimēji!',
     revH: 'Piekļuve <em>Lucky Latvia</em> ❄️',
-    lead: 'Latvijas azartspēļu un derību kopiena – bonusi, akcijas un jaunumi vienuviet.',
+    lead: 'Atvērta piekļuve Latvijas azartspēļu un derību kopienai. Tavs dāvanas kods gaida tevi grupā.',
     perk1: { casino: ['🎰', 'Kazino akcijas un jaunumi'], sport: ['⚽', 'Sporta derību jaunumi un piedāvājumi'], both: ['🎲', 'Gan kazino, gan sporta derību jaunumi'] },
     perk2: { bonus: ['🎁', 'Bonusu un akciju pārskats'], spins: ['🌀', 'Jaunumi par bezmaksas griezieniem'], tips: ['💡', 'Jaunumi un noderīgi padomi'] },
     members: 'Jau 500+ dalībnieku grupā',
     offH: 'Šobrīd grupā',
     offTag: 'Ekskluzīvi',
     offers: [
-      { zero: true, u: 'Bez iemaksas', big: '100', pl: 'bezmaksas griezienu', codeL: 'Kods grupā', code: 'GU•••••' },
+      { zero: true, u: 'Bez iemaksas', big: '100', pl: 'bezmaksas griezienu', codeL: 'Tavs dāvanas kods', code: 'GU•••••' },
       { u: 'Līdz', big: '1 000 €', pl: '+ 350 bezmaksas griezienu' },
       { u: 'Līdz', big: '4 000 €', pl: '+ 100 bezmaksas griezienu' },
       { u: 'Līdz', big: '500 €', pl: '+ 100 bezmaksas griezienu' }
     ],
+    codeHint: 'Tavs kods gaida grupā – atrodi to tur.',
     offFine: 'Piedāvājumi paredzēti no 18 gadiem. Nosacījumus un derīguma termiņus skaties katra piedāvājuma aprakstā.',
     inH: 'Kas vēl gaida grupā?',
     feats: [
@@ -352,9 +357,9 @@ const CONFIG = {
       ['🕹️', 'Decembra misijas GTA stilā: katru nedēļu 3 jaunas. Savāc 4 zvaigznes un piedalies balvu izlozē'],
       ['📚', 'Spēļu katalogs un apskati']
     ],
-    cta: 'Pievienoties Lucky Latvia',
-    ctaSticky: '🎁 Pievienoties Lucky Latvia',
-    fine: 'Atvērsies Telegram · Pievienošanās ir bez maksas · Tikai 18+ · Spēlē atbildīgi'
+    cta: 'Atvērt grupu un saņemt kodu',
+    ctaSticky: 'Saņemt kodu grupā',
+    fine: 'Atvērsies Telegram · Kodu atradīsi grupā · Tikai 18+ · Spēlē atbildīgi'
   }
 };
 
@@ -385,7 +390,7 @@ $('heroImg').src = CH.image; $('stageImg').src = CH.avatar || CH.image; $('peekI
 $('stageName').textContent = CH.name; $('stageSub').textContent = T.charSub;
 $('tGiftH').innerHTML = T.giftH; $('tGiftP').textContent = T.giftP;
 $('tMembers').textContent = T.members; $('tOffH').textContent = T.offH; $('tOffTag').textContent = T.offTag; $('tInH').textContent = T.inH;
-$('tLbl').textContent = T.lbl; $('tRevH').innerHTML = T.revH; $('tLead').textContent = T.lead; $('tFine').textContent = T.fine; $('tOffFine').textContent = T.offFine;
+$('tLbl').textContent = T.lbl; $('tRevH').innerHTML = T.revH; $('tLead').textContent = T.lead; $('tFine').textContent = T.fine; $('tOffFine').textContent = T.offFine; $('tCodeHint').textContent = T.codeHint;
 const TG_SVG = '<svg class="tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.5c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13 1.7 11.5c-1-.3-1-1 .2-1.5L20.3 2.9c.9-.3 1.6.2 1.6 1.4z"/></svg>';
 document.querySelectorAll('.tgCta').forEach(a => {
   a.href = CONFIG.TELEGRAM_URL;
@@ -484,7 +489,7 @@ function ask(opts, cols) {
   });
 }
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
-function firstInteraction() { if (!document.body.classList.contains('has-sticky')) document.body.classList.add('has-sticky'); }
+function enableSticky() { document.body.classList.add('has-sticky'); }
 
 async function runChat() {
   show('s-chat');
@@ -495,12 +500,12 @@ async function runChat() {
     const a = await ask([{ v: 'yes', l: T.ageYes, i: '✅' }, { v: 'no', l: T.ageNo, i: '🙈' }], 2);
     bubble('me', a.l); dl('age_confirm', { answer: a.v });
     if (a.v === 'no') { await say(T.ageNoMsg, 900); document.body.dataset.end = 'underage'; return; }
-    firstInteraction(); await say(T.ok);
+    await say(T.ok);
   }
   setStep(0);
   await say(T.q1, 650);
   const q1 = await ask(Object.keys(T.q1o).map(k => ({ v: k, i: T.q1o[k][0], l: T.q1o[k][1] })));
-  answers.interest = q1.v; bubble('me', q1.l); setStep(1); firstInteraction(); dl('step_answer', { step: 1, question: 'interest', value: q1.v });
+  answers.interest = q1.v; bubble('me', q1.l); setStep(1); dl('step_answer', { step: 1, question: 'interest', value: q1.v });
   await say(T.q1r[q1.v], 700);
   await say(T.q2, 700);
   const q2 = await ask(Object.keys(T.q2o).map(k => ({ v: k, i: T.q2o[k][0], l: T.q2o[k][1] })));
@@ -516,7 +521,7 @@ function buildReveal() {
   const p1 = T.perk1[answers.interest] || T.perk1.both, p2 = T.perk2[answers.wish] || T.perk2.bonus;
   $('perks').innerHTML = [p1, p2].concat(T.feats).map(p => '<li><span class="pi">' + p[0] + '</span><span>' + p[1] + '</span></li>').join('');
   $('offers').innerHTML = T.offers.map(o => '<div class="offer' + (o.zero ? ' zero' : '') + '"><div><span class="u">' + o.u + '</span><span class="big">' + o.big + '</span><span class="pl">' + o.pl + '</span></div>' +
-    (o.code ? '<div class="code"><small>' + o.codeL + '</small><b>' + o.code + '</b></div>' : '') + '</div>').join('');
+    (o.code ? '<div class="code"><small>' + o.codeL + '</small><b><span class="lk" aria-hidden="true">🔒</span>' + o.code + '</b></div>' : '') + '</div>').join('');
 }
 let opened = false;
 document.querySelectorAll('.gift').forEach(g => g.addEventListener('click', async () => {
@@ -533,6 +538,7 @@ document.querySelectorAll('.gift').forEach(g => g.addEventListener('click', asyn
   await sleep(reduced ? 0 : 350);
   $('gifts').style.display = 'none'; $('giftChar').style.display = 'none';
   $('reveal').classList.add('on'); window.scrollTo(0, 0);
+  enableSticky();
   burstFx(innerWidth / 2, 160);
 }));
 
