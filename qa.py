@@ -9,10 +9,22 @@ def run(p, vp=(390, 844), name="m", shots=True, reduced="no-preference", age="ye
     pg = ctx.new_page()
     pg.on("console", lambda m: errs.append((name, m.type, m.text)) if m.type in ("error", "warning") else None)
     pg.on("pageerror", lambda e: errs.append((name, "pageerror", str(e))))
-    pg.goto(BASE + "?utm_source=fb", wait_until="networkidle"); pg.wait_for_timeout(1200)
+    fb_net = []
+    pg.on("request", lambda r: fb_net.append(r.url) if ("facebook" in r.url or "fbevents" in r.url or "fbcdn" in r.url) else None)
+    pg.goto(BASE + "?utm_source=fb", wait_until="networkidle"); pg.wait_for_timeout(1500)
     S = lambda s: pg.screenshot(path=OUT + f"{name}-{s}.png") if shots else None
     ov = lambda tag: print(name, tag, "overflow:", pg.evaluate("document.documentElement.scrollWidth"), ">", pg.evaluate("innerWidth"))
-    S("01-intro"); ov("intro")
+    if name in ("m390", "s360", "desk"):
+        pix = pg.evaluate("""() => {
+          const scripts=[...document.scripts].map(s=>s.src).filter(s=>/fbevents|connect\.facebook\.net/.test(s));
+          const fbqOn=typeof window.fbq==='function';
+          return {fbqOn, loaded:!!(window.fbq&&fbq.loaded), version:window.fbq&&fbq.version, scripts, pixelId: (window.CONFIG&&CONFIG.PIXEL_ID)||null};
+        }""")
+        print(name, "PIXEL", json.dumps({"eval": pix, "net": [u for u in fb_net if "fbevents" in u or "/tr" in u or "facebook.com" in u][:12]}, ensure_ascii=False))
+        S("01-intro")
+    else:
+        S("01-intro")
+    ov("intro")
     pg.click("#startBtn", force=True)
     pg.wait_for_selector('.chip[data-v="yes"]', timeout=20000); pg.wait_for_timeout(500); S("02-chat-age"); ov("age")
     pg.click(f'.chip[data-v="{age}"]', force=True)
@@ -32,13 +44,24 @@ def run(p, vp=(390, 844), name="m", shots=True, reduced="no-preference", age="ye
         pg.evaluate("window.scrollTo(0,0)"); pg.wait_for_timeout(300)
         pg.screenshot(path=OUT + f"{name}-09-reveal-full.png", full_page=True)
     info = pg.evaluate("({href:document.getElementById('mainCta').href, perks:[...document.querySelectorAll('#perks li span:last-child')].map(e=>e.textContent), sticky:document.getElementById('sticky').className, dl:window.dataLayer.map(x=>x.event)})")
+    if name == "m390":
+        lead = pg.evaluate("""() => {
+          const o = window.fbq, calls = [];
+          if (typeof o !== 'function') return {error:'no fbq'};
+          window.fbq = function(){ calls.push(Array.from(arguments)); return o.apply(this, arguments); };
+          try { Object.assign(window.fbq, o); } catch(e) {}
+          document.getElementById('mainCta').dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true}));
+          return {calls, netHint: true};
+        }""")
+        print(name, "LEAD", json.dumps(lead, ensure_ascii=False))
+        print(name, "PIXEL_NET_AFTER_CTA", json.dumps([u for u in fb_net if "facebook" in u or "fbevents" in u][-8:], ensure_ascii=False))
     print(name, json.dumps(info, ensure_ascii=False))
     b.close()
 with sync_playwright() as p:
     run(p, name="m390")
     run(p, name="m390-sport-tips", i="sport", w="tips", shots=False)
     run(p, vp=(390, 844), name="m390-no", age="no")
-    run(p, vp=(360, 640), name="s360", shots=False, i="both", w="spins")
-    run(p, vp=(1440, 900), name="desk", shots=False)
+    run(p, vp=(360, 640), name="s360", i="both", w="spins")
+    run(p, vp=(1440, 900), name="desk")
     run(p, name="reduced", reduced="reduce", shots=False)
 print("ERRORS:", json.dumps(errs, ensure_ascii=False))

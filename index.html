@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050a28">
 <meta name="robots" content="noindex, nofollow">
 <title>Ziemassvētku dāvana tev | Lucky Latvia</title>
-<meta name="description" content="Ziemassvētku vecītis tev ir sagatavojis dāvanu. Izvēlies kastīti un atrodi Lucky Latvia.">
+<meta name="description" content="Sniegmeitiņa tev ir sagatavojusi slepenu dāvanu. Izvēlies kastīti un atklāj Lucky Latvia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -59,7 +59,19 @@ body.has-sticky .screen{padding-bottom:calc(96px + var(--safe-b))}
   -webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%);animation:spin 40s linear infinite}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes halo{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.85}50%{transform:translate(-50%,-50%) scale(1.07);opacity:1}}
-.hero-art img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));animation:float 4.2s ease-in-out infinite}
+.fig-fade{-webkit-mask-image:linear-gradient(180deg,#000 0 68%,rgba(0,0,0,.55) 84%,transparent 100%);mask-image:linear-gradient(180deg,#000 0 68%,rgba(0,0,0,.55) 84%,transparent 100%)}
+.hero-fig{position:relative;z-index:1;width:100%;height:100%}
+.hero-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center 12%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));animation:float 4.2s ease-in-out infinite}
+.mist{position:absolute;left:-14%;right:-14%;bottom:-10%;height:44%;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 75% 80% at 50% 100%,rgba(200,232,255,.62) 0%,rgba(120,180,255,.22) 38%,transparent 72%),
+    linear-gradient(180deg,transparent 0%,rgba(16,42,110,.18) 45%,rgba(8,22,64,.4) 100%);
+  filter:blur(14px)}
+.drift{position:absolute;left:0;right:0;bottom:0;height:38%;z-index:3;pointer-events:none;
+  background-image:radial-gradient(2px 2px at 18% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 42% 70%,#fff,transparent),radial-gradient(2px 2px at 68% 30%,#fff,transparent),radial-gradient(1px 1px at 88% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 20%,#fff,transparent);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 50%,#000);mask-image:linear-gradient(180deg,transparent,#000 50%,#000);
+  opacity:.7;animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(6px)}to{transform:translateY(-8px)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .mini-gift{position:absolute;font-size:34px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));animation:float 3.4s ease-in-out infinite}
 .mini-gift.a{left:0;top:30%;font-size:26px;animation-delay:-.8s}.mini-gift.b{right:2%;top:18%;font-size:24px;animation-delay:-1.6s}
@@ -156,7 +168,10 @@ h2{font-family:var(--ff-h);font-weight:900;font-size:clamp(28px,8.4vw,36px);line
 .gifts.chosen .gift:not(.open){opacity:.25;transform:scale(.88);transition:all .5s;animation:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
-.gift-char{position:relative;width:min(70vw,260px);margin:-6px auto 0;transition:opacity .5s}.gift-char img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}.gift-char.out{opacity:0}
+.gift-char{position:relative;width:min(70vw,260px);margin:-6px auto 0;transition:opacity .5s}
+.gift-char .hero-fig{height:auto}
+.gift-char img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+.gift-char.out{opacity:0}
 .reveal{display:none;width:100%;margin-top:6px}
 .reveal.on{display:block;animation:rv .8s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes rv{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
@@ -218,7 +233,8 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
     <span class="badge" id="tBadge"></span>
     <div class="hero-art">
       <i class="halo"></i><i class="rays"></i>
-      <img id="heroImg" alt="" width="800" height="800" fetchpriority="high">
+      <div class="hero-fig fig-fade"><img id="heroImg" alt="" width="800" height="800" fetchpriority="high"></div>
+      <i class="mist" aria-hidden="true"></i><i class="drift" aria-hidden="true"></i>
       <span class="mini-gift a">❄️</span><span class="mini-gift b">✨</span>
     </div>
     <h1 id="tH1"></h1>
@@ -251,10 +267,10 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
       <button class="gift green" data-i="1"><i class="g-glow"></i><span class="g-lid"><i class="bow"><i></i></i></span><span class="g-body"></span></button>
       <button class="gift blue" data-i="2"><i class="g-glow"></i><span class="g-lid"><i class="bow"><i></i></i></span><span class="g-body"></span></button>
     </div>
-    <div class="gift-char" id="giftChar"><img id="giftCharImg" alt=""></div>
+    <div class="gift-char" id="giftChar"><div class="hero-fig fig-fade"><img id="giftCharImg" alt=""></div><i class="mist" aria-hidden="true"></i></div>
     <div class="reveal" id="reveal">
       <div class="card">
-        <div class="peek"><img id="peekImg" alt=""></div>
+        <div class="peek fig-fade"><img id="peekImg" alt=""></div>
         <span class="lbl" id="tLbl"></span>
         <h2 id="tRevH"></h2>
         <p class="lead" id="tLead"></p>
@@ -280,9 +296,9 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
    ===================================================================== */
 const CONFIG = {
   TELEGRAM_URL: 'https://t.me/+n40ZW5xCM-cxZGU0',   // <- put the real Lucky Latvia link here
-  PIXEL_ID: '',                                      // Meta Pixel ID; empty = pixel is NOT loaded
+  PIXEL_ID: '2436173403503119',                       // Meta Pixel: PageView on load, Lead on CTA click; empty = not loaded
   AGE_GATE: true,                                    // first chat question "Vai tev jau ir 18?"
-  // Character: swap the image path + name here (transparent PNG/WebP, waist-up works best, ~700px wide)
+  // Character: swap the image path + name here (transparent PNG/WebP, full-figure, ~800px)
   character: {
     name: 'Sniegmeitiņa',
     image: '/assets/character.webp',                 // full-figure transparent WebP (hero, gift screen, reveal)
@@ -291,23 +307,24 @@ const CONFIG = {
   // All user-facing copy (Latvian)
   t: {
     title: 'Ziemassvētku dāvana tev | Lucky Latvia',
+    desc: 'Sniegmeitiņa tev ir sagatavojusi slepenu dāvanu. Izvēlies kastīti un atklāj Lucky Latvia.',
     badge: '❄️ Adventes pārsteigums',
-    h1: 'Pššt… <em>slepena dāvana</em> tieši tev',
-    sub: 'Atbildi uz 3 ātriem jautājumiem, izvēlies dāvanu kastīti un uzzini, kas tajā slēpjas.',
+    h1: 'Pšš… <em>slepena dāvana</em> tieši tev',
+    sub: 'Atbildi uz trim īsiem jautājumiem, izvēlies dāvanu kastīti un uzzini, kas tajā slēpjas.',
     start: 'Atvērt dāvanu 🎁',
-    micro: 'Aizņem mazāk par minūti · Tikai 18+',
+    micro: 'Aizņems mazāk par minūti · Tikai 18+',
     charSub: 'Tavs svētku noslēpums 🤫',
     foot: 'Saturs paredzēts personām no 18 gadiem. Azartspēles var izraisīt atkarību. Spēlē atbildīgi un tikai ar līdzekļiem, ko vari atļauties zaudēt.',
     hi1: 'Čau! Es esmu Sniegmeitiņa ❄️',
     hi2: 'Man ir dāvana, un tā ir tikai tev. 🤫 Bet vispirms – viens svarīgs jautājums.',
     ageQ: 'Vai tev jau ir 18 gadi?',
-    ageYes: 'Jā, man ir 18+',
+    ageYes: 'Jā, man jau ir 18+',
     ageNo: 'Vēl nav',
-    ageNoMsg: 'Paldies par godīgumu! ❄️ Šī dāvana paredzēta tikai pieaugušajiem. Priecīgus svētkus!',
-    ok: 'Lieliski! Tagad pastāsti par sevi, lai dāvana būtu īsti piemērota.',
+    ageNoMsg: 'Paldies par godīgumu! ❄️ Šī dāvana ir paredzēta tikai pieaugušajiem. Priecīgus svētkus!',
+    ok: 'Lieliski! Palīdzi man piemeklēt dāvanu tieši tev.',
     q1: 'Kas tev tuvāks?',
     q1o: { casino: ['🎰', 'Kazino'], sport: ['⚽', 'Sporta derības'], both: ['🎲', 'Gan viens, gan otrs'] },
-    q1r: { casino: 'Kazino ar svētku garu! 🎰', sport: 'Sports – īsts čempiona gars! ⚽', both: 'Abi uzreiz – man patīk! 😄' },
+    q1r: { casino: 'Kazino svētku garā! 🎰', sport: 'Sporta derības? Čempiona gars! ⚽', both: 'Abi uzreiz – man patīk! 😄' },
     q2: 'Ko tu vēlētos atrast zem eglītes?',
     q2o: { bonus: ['🎁', 'Bonusus un akcijas'], spins: ['🌀', 'Bezmaksas griezienus'], tips: ['💡', 'Jaunumus un padomus'] },
     q2r: 'Sapratu! Tagad – uz dāvanām! 🎁',
@@ -316,24 +333,24 @@ const CONFIG = {
     giftP: 'Pieskaries vienai no trim – dāvana jau gaida.',
     lbl: 'Tava slepenā dāvana',
     revH: 'Piekļuve <em>Lucky Latvia</em> ❄️',
-    lead: 'Kopiena par azartspēlēm un derībām Latvijā – bonusi, akcijas un jaunumi vienuviet.',
-    perk1: { casino: ['🎰', 'Kazino akcijas un jaunumi'], sport: ['⚽', 'Sporta derību jaunumi un piedāvājumi'], both: ['🎲', 'Gan kazino, gan sporta jaunumi'] },
-    perk2: { bonus: ['🎁', 'Bonusu un akciju pārskats'], spins: ['🌀', 'Ziņas par bezmaksas griezienu piedāvājumiem'], tips: ['💡', 'Regulāri jaunumi un praktiski padomi'] },
-    members: '500+ dalībnieku jau grupā',
+    lead: 'Latvijas azartspēļu un derību kopiena – bonusi, akcijas un jaunumi vienuviet.',
+    perk1: { casino: ['🎰', 'Kazino akcijas un jaunumi'], sport: ['⚽', 'Sporta derību jaunumi un piedāvājumi'], both: ['🎲', 'Gan kazino, gan sporta derību jaunumi'] },
+    perk2: { bonus: ['🎁', 'Bonusu un akciju pārskats'], spins: ['🌀', 'Jaunumi par bezmaksas griezieniem'], tips: ['💡', 'Jaunumi un noderīgi padomi'] },
+    members: 'Jau 500+ dalībnieku grupā',
     offH: 'Šobrīd grupā',
     offTag: 'Ekskluzīvi',
     offers: [
-      { zero: true, u: 'Bez iemaksas', big: '100', pl: 'bezmaksas griezieni', codeL: 'Kods grupā', code: 'GU•••••' },
-      { u: 'Līdz', big: '1 000 €', pl: '+ 350 bezmaksas griezieni' },
-      { u: 'Līdz', big: '4 000 €', pl: '+ 100 bezmaksas griezieni' },
-      { u: 'Līdz', big: '500 €', pl: '+ 100 bezmaksas griezieni' }
+      { zero: true, u: 'Bez iemaksas', big: '100', pl: 'bezmaksas griezienu', codeL: 'Kods grupā', code: 'GU•••••' },
+      { u: 'Līdz', big: '1 000 €', pl: '+ 350 bezmaksas griezienu' },
+      { u: 'Līdz', big: '4 000 €', pl: '+ 100 bezmaksas griezienu' },
+      { u: 'Līdz', big: '500 €', pl: '+ 100 bezmaksas griezienu' }
     ],
-    offFine: 'Piedāvājumi paredzēti 18+. Nosacījumus un derīguma termiņus skaties piedāvājuma aprakstā.',
-    inH: 'Kas vēl gaida grupā',
+    offFine: 'Piedāvājumi paredzēti no 18 gadiem. Nosacījumus un derīguma termiņus skaties katra piedāvājuma aprakstā.',
+    inH: 'Kas vēl gaida grupā?',
     feats: [
-      ['🎡', 'Laimes rats – katru dienu viens bezmaksas grieziens, lai laimētu balvu'],
-      ['🕹️', 'Decembra misijas GTA stilā – katru nedēļu 3 jaunas. Savāc 4 zvaigznes un piedalies balvu izlozē'],
-      ['📚', 'Spēļu katalogs un spēļu apskati']
+      ['🎡', 'Laimes rats – katru dienu viens bezmaksas grieziens ar iespēju laimēt balvu'],
+      ['🕹️', 'Decembra misijas GTA stilā: katru nedēļu 3 jaunas. Savāc 4 zvaigznes un piedalies balvu izlozē'],
+      ['📚', 'Spēļu katalogs un apskati']
     ],
     cta: 'Pievienoties Lucky Latvia',
     ctaSticky: '🎁 Pievienoties Lucky Latvia',
@@ -360,6 +377,7 @@ if (/TODO/.test(CONFIG.TELEGRAM_URL)) console.info('[xmas-lv] TELEGRAM_URL is st
 
 /* ---------- static copy ---------- */
 document.title = T.title;
+(function(){var m=document.querySelector('meta[name="description"]'); if(m) m.setAttribute('content', T.desc);})();
 $('tBadge').textContent = T.badge; $('tH1').innerHTML = T.h1; $('tSub').textContent = T.sub;
 $('startBtn').textContent = T.start; $('tMicro').textContent = T.micro;
 document.querySelectorAll('.tFoot').forEach(e => e.textContent = T.foot);
