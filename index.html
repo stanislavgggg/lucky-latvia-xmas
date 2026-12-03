@@ -224,6 +224,10 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
 </style>
 </head>
 <body>
+<noscript>
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2436173403503119&ev=PageView&noscript=1" alt="">
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2056998484964106&ev=PageView&noscript=1" alt="">
+</noscript>
 <div class="stars"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -299,7 +303,7 @@ body.has-sticky .sticky:not(.hide){transform:none;pointer-events:auto}
    ===================================================================== */
 const CONFIG = {
   TELEGRAM_URL: 'https://t.me/+n40ZW5xCM-cxZGU0',   // <- put the real Lucky Latvia link here
-  PIXEL_ID: '2436173403503119',                       // Meta Pixel: PageView on load, Lead on CTA click; empty = not loaded
+  PIXEL_IDS: ['2436173403503119', '2056998484964106'], // Meta Pixels: fbq('init') each, one PageView + Lead on CTA (both); empty = not loaded
   AGE_GATE: true,                                    // first chat question "Vai tev jau ir 18?"
   // Character: swap the image path + name here (transparent PNG/WebP, full-figure, ~800px)
   character: {
@@ -372,9 +376,11 @@ const answers = {};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if (CONFIG.PIXEL_ID) {
+const PIXELS = (CONFIG.PIXEL_IDS || []).filter(Boolean);
+if (PIXELS.length) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', CONFIG.PIXEL_ID); fbq('track', 'PageView');
+  PIXELS.forEach(function(id){ fbq('init', id); });
+  fbq('track', 'PageView');
 }
 if (/TODO/.test(CONFIG.TELEGRAM_URL)) console.info('[xmas-lv] TELEGRAM_URL is still a placeholder');
 
